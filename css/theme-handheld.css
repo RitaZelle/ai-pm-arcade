@@ -1,0 +1,326 @@
+/* Prototype 1: Tactile Retro Handheld Console (Teenage Engineering / Playdate Aesthetic) */
+.edition-handheld {
+  min-height: 100%;
+  background: #dedad0;
+  padding: 12px 12px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hh-console {
+  width: 100%;
+  max-width: 392px;
+  background: #eceae4;
+  border-radius: 26px;
+  border: 1.5px solid #cfcbc2;
+  box-shadow:
+    0 18px 40px rgba(20, 21, 23, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -4px 0 #d4d0c7;
+  padding: 14px 14px 18px;
+}
+
+.hh-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.hh-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #44403c;
+}
+
+.hh-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4d00;
+  box-shadow: 0 0 6px rgba(255, 77, 0, 0.7);
+}
+
+.hh-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hh-mini-switch {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #dcd8cf;
+  border: 1px solid #bfbbb0;
+  color: #1c1d20;
+  box-shadow: 0 1px 0 #ffffff;
+}
+
+.hh-mini-switch.active {
+  background: #1c1d20;
+  color: #eceae4;
+  border-color: #1c1d20;
+}
+
+/* Recessed Screen Bezel */
+.hh-bezel {
+  background: #18191c;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hh-canvas-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3f0e6;
+  border: 1px solid #2b2d33;
+  aspect-ratio: 16 / 10.5;
+}
+
+.hh-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hh-screen-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #8f939c;
+  letter-spacing: 0.05em;
+}
+
+/* Dot-Matrix Ticker */
+.hh-ticker {
+  margin-top: 10px;
+  background: #1b1d19;
+  border: 1px solid #30332c;
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #d6e29c;
+}
+
+.hh-ticker-badge {
+  color: #ff6a2b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Quick Warp Stage Strip */
+.hh-warp-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.hh-warp-btn {
+  padding: 5px 4px;
+  border-radius: 6px;
+  background: #e1ddd3;
+  border: 1px solid #c9c4b8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #44403c;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+
+.hh-warp-btn.active {
+  background: #18191c;
+  border-color: #18191c;
+  color: #f3f0e6;
+}
+
+.hh-warp-btn.cleared {
+  border-color: #ff4d00;
+  color: #d94100;
+}
+
+/* Physical Control Deck */
+.hh-deck {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.hh-dpad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hh-key-btn {
+  width: 58px;
+  height: 52px;
+  border-radius: 12px;
+  background: #24262b;
+  color: #eceae4;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  box-shadow:
+    0 5px 0 #0d0e10,
+    0 7px 12px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+  user-select: none;
+}
+
+.hh-key-btn:active,
+.hh-key-btn.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #0d0e10;
+}
+
+.hh-action-pad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hh-round-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.hh-btn-sub {
+  font-size: 8.5px;
+  opacity: 0.78;
+  font-weight: 600;
+}
+
+.hh-btn-act {
+  background: #ff4d00;
+  color: #ffffff;
+  box-shadow:
+    0 5px 0 #b83500,
+    0 8px 14px rgba(255, 77, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.hh-btn-act:active,
+.hh-btn-act.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b83500;
+}
+
+.hh-btn-jump {
+  background: #24262b;
+  color: #eceae4;
+  box-shadow:
+    0 5px 0 #0d0e10,
+    0 8px 14px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.hh-btn-jump:active,
+.hh-btn-jump.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #0d0e10;
+}
+
+/* Speaker Grille + Spec Drawer */
+.hh-bottom-strip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d5d1c8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hh-grille {
+  display: grid;
+  grid-template-columns: repeat(6, 5px);
+  gap: 4px;
+}
+
+.hh-grille span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a8a29e;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.hh-spec-btn {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #dcd8cf;
+  border: 1px solid #bfbbb0;
+  color: #1c1d20;
+}
+
+.hh-spec-drawer {
+  width: 100%;
+  max-width: 392px;
+  margin-top: 10px;
+  background: #1c1d20;
+  color: #eceae4;
+  border-radius: 18px;
+  padding: 14px;
+  font-size: 12px;
+  animation: popIn 0.22s ease both;
+}
+
+.hh-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #2e3036;
+  gap: 8px;
+}
+
+.hh-spec-row:last-of-type {
+  border-bottom: none;
+}
