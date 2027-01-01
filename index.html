@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>AI 产品经理互动作品集 · H5 Arcade</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/theme-handheld.css" />
+  <link rel="stylesheet" href="./css/theme-editorial.css" />
+</head>
+<body>
+  <header class="top-switcher">
+    <div class="switcher-pills" role="tablist" aria-label="设计方向对比">
+      <button type="button" class="switcher-pill active" data-edition="handheld">01 掌机横版游戏</button>
+      <button type="button" class="switcher-pill" data-edition="editorial">02 极简物语交互</button>
+    </div>
+    <div class="switcher-actions">
+      <button type="button" class="hr-toggle-btn" id="hr-toggle">HR 30s 速览</button>
+      <button type="button" class="frame-toggle-btn" id="frame-toggle">全屏</button>
+    </div>
+  </header>
+
+  <div class="stage-outer" id="stage-outer">
+    <main class="phone-shell" id="phone-shell">
+      <div id="app-mount"></div>
+    </main>
+
+    <aside class="desktop-guide" aria-label="对比说明">
+      <h3>两个「去 AI 味」方向对比</h3>
+      <p>已完全清除所有个人隐私信息，仅保留 AI 产品经历交互玩法用于在线预览：</p>
+
+      <button type="button" class="guide-edition-card active" data-edition="handheld">
+        <strong>01 · 复古硬件掌机 × 2D 横版走图</strong>
+        <span>Teenage Engineering / Playdate 工业设计质感。真实可跑动跳跃的 2D Canvas 小人、二段跳、空中冲刺、12秒监考雷达拦截与 3 阶段 Boss 战。</span>
+      </button>
+
+      <button type="button" class="guide-edition-card" data-edition="editorial">
+        <strong>02 · 高定瑞士编辑风 × 物理装置</strong>
+        <span>暖纸墨黑排版 + 胶片微粒。包含可拖动的视频抽帧时间轴、前后对比分割幕帘、图谱切换与机械翻牌看板。</span>
+      </button>
+
+      <p>电脑端支持键盘方向键 + 空格控制掌机小人，手机端直接点按实体按键。</p>
+    </aside>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/resume-data.js"></script>
+  <script src="./js/shared-widgets.js"></script>
+  <script src="./js/editions/edition-handheld.js"></script>
+  <script src="./js/editions/edition-editorial.js"></script>
+  <script src="./js/editions/hr-fast-mode.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
