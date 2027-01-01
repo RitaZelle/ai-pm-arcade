@@ -1,0 +1,424 @@
+/* Prototype 2: Swiss Editorial + Tactile Motion Instruments (Zero AI Slop) */
+.edition-editorial {
+  position: relative;
+  min-height: 100%;
+  background: #f4f2ed;
+  color: #111111;
+  padding: 20px 16px 52px;
+  overflow-x: hidden;
+}
+
+.ed-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: radial-gradient(#111111 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  z-index: 1;
+}
+
+.ed-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Editorial Masthead */
+.ed-masthead {
+  border-top: 2px solid #111111;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+  padding: 12px 0 16px;
+}
+
+.ed-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #73716c;
+}
+
+.ed-title {
+  margin: 10px 0 4px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.ed-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #44403c;
+  font-weight: 500;
+}
+
+.ed-lead {
+  margin: 10px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+/* 4-Cell Hairline Stat Grid */
+.ed-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  border-left: 1px solid rgba(17, 17, 17, 0.16);
+  margin-top: 16px;
+}
+
+.ed-stat-cell {
+  padding: 12px 10px;
+  border-right: 1px solid rgba(17, 17, 17, 0.16);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ed-stat-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.ed-stat-val em {
+  font-style: normal;
+  color: #e54826;
+}
+
+.ed-stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #57534e;
+  margin-top: 2px;
+}
+
+/* Instrument Sections */
+.ed-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.5px solid #111111;
+}
+
+.ed-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.ed-sec-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #e54826;
+  letter-spacing: 0.06em;
+}
+
+.ed-sec-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ed-sec-caption {
+  font-size: 12px;
+  color: #57534e;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+/* Instrument 01: Scrubbable Exam Timeline */
+.ed-timeline-box {
+  background: #141517;
+  color: #f4f2ed;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.ed-monitor {
+  position: relative;
+  height: 142px;
+  border-radius: 10px;
+  background: #1e2024;
+  border: 1px solid #32353c;
+  overflow: hidden;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ed-mon-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #a8a29e;
+}
+
+.ed-mon-rec {
+  color: #e54826;
+  font-weight: 700;
+}
+
+.ed-mon-target {
+  align-self: center;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1.5px solid #52525b;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+  transition: all 0.22s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ed-mon-target.flagged {
+  border-color: #e54826;
+  background: rgba(229, 72, 38, 0.16);
+  transform: scale(1.04);
+}
+
+.ed-mon-target.safe {
+  border-color: #0057ff;
+  background: rgba(0, 87, 255, 0.14);
+}
+
+.ed-filmstrip {
+  margin-top: 10px;
+  position: relative;
+}
+
+.ed-ticks {
+  display: flex;
+  justify-content: space-between;
+  height: 14px;
+  align-items: flex-end;
+  padding: 0 2px;
+  margin-bottom: 4px;
+}
+
+.ed-tick {
+  width: 1px;
+  height: 6px;
+  background: #52525b;
+}
+
+.ed-tick.hot {
+  height: 13px;
+  width: 2px;
+  background: #e54826;
+}
+
+.ed-scrubber {
+  width: 100%;
+  accent-color: #e54826;
+  cursor: ew-resize;
+}
+
+/* Instrument 02: Draggable Split-Curtain Comparator */
+.ed-tabs-line {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.ed-line-tab {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #57534e;
+  transition: all 0.18s ease;
+}
+
+.ed-line-tab.active {
+  background: #111111;
+  border-color: #111111;
+  color: #f4f2ed;
+}
+
+.ed-curtain-stage {
+  position: relative;
+  height: 158px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ed-curtain-layer {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ed-layer-after {
+  background: #ffffff;
+  color: #111111;
+}
+
+.ed-layer-before {
+  background: #1c1d20;
+  color: #f4f2ed;
+}
+
+.ed-bbox-sim {
+  position: relative;
+  height: 68px;
+  border: 1px dashed rgba(120, 113, 108, 0.45);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ed-bbox {
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.ed-bbox.loose {
+  border: 1.5px dashed #e54826;
+  color: #ff8a70;
+  transform: translate(-14px, -6px) rotate(-3deg);
+}
+
+.ed-bbox.tight {
+  border: 2px solid #0057ff;
+  color: #0057ff;
+  background: rgba(0, 87, 255, 0.06);
+}
+
+.ed-curtain-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e54826;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ed-curtain-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e54826;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Instrument 03: Tactile SVG Knowledge Graph */
+.ed-graph-box {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.ed-graph-node {
+  padding: 9px 10px;
+  border-left: 3px solid #111111;
+  background: #f4f2ed;
+  margin-bottom: 7px;
+  transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+  animation: popIn 0.28s ease both;
+}
+
+.ed-graph-node:hover {
+  transform: translateX(3px);
+  border-left-color: #e54826;
+}
+
+.ed-quiz-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  background: #f9f8f5;
+  font-size: 12px;
+  margin-top: 6px;
+  transition: all 0.16s ease;
+}
+
+.ed-quiz-btn.ok {
+  border-color: #0057ff;
+  background: rgba(0, 87, 255, 0.08);
+  color: #0057ff;
+  font-weight: 600;
+}
+
+.ed-quiz-btn.bad {
+  border-color: #e54826;
+  background: rgba(229, 72, 38, 0.08);
+}
+
+/* Instrument 04: Mechanical Split-Flap Board */
+.ed-flap-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ed-flap-tile {
+  background: #141517;
+  color: #f4f2ed;
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ed-flap-tile.flipped {
+  transform: rotateX(360deg);
+}
+
+.ed-flap-num {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: #f4f2ed;
+}
+
+.ed-flap-tile.after .ed-flap-num {
+  color: #ff6a2b;
+}
+
+.ed-flap-lbl {
+  font-size: 10.5px;
+  color: #a8a29e;
+  margin-top: 3px;
+}
+
+/* Colophon */
+.ed-colophon {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 2px solid #111111;
+  font-size: 12px;
+  color: #44403c;
+}
